@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_delivery_term_informed" model="ir.ui.view">
+        <field name="name">sale.order.form.delivery.term.informed</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='sale_shipping']" position="inside">
+                <field name="delivery_term_informed"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Base list: inherited by both the quotations and the orders lists -->
+    <record id="sale_order_tree_delivery_term_informed" model="ir.ui.view">
+        <field name="name">sale.order.list.delivery.term.informed</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.sale_order_tree"/>
+        <field name="arch" type="xml">
+            <field name="state" position="before">
+                <field name="delivery_term_informed" optional="show"/>
+            </field>
+        </field>
+    </record>
+</odoo>
