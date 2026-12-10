@@ -49,8 +49,8 @@
 
 /* Move document title and client info upward */
 h2 {
-  margin-top: -140px !important;
-  margin-bottom: 120px !important;
+  margin-top: -60px !important;
+  margin-bottom: 30px !important;
 }
 
 /* Reduce spacing in address block */
