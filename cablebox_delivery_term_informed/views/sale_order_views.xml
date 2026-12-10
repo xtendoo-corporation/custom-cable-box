@@ -7,6 +7,18 @@
         <field name="arch" type="xml">
             <xpath expr="//group[@name='sale_shipping']" position="inside">
                 <field name="delivery_term_informed"/>
+                <field name="delivery_ship_date"/>
+                <field name="delivery_order_deadline"/>
+                <field name="delivery_estimated_date"/>
+                <field name="delivery_to_consult"/>
+                <field name="delivery_withdrawal_warning"/>
+                <button name="action_recompute_delivery_term" type="object"
+                        string="Recalcular plazo" class="btn-link"
+                        invisible="state != 'sale'"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list//field[@name='price_unit']" position="after">
+                <field name="delivery_estimated_date" string="Entrega aprox." optional="hide" readonly="1"/>
+                <field name="delivery_to_consult" string="A consultar" optional="hide" readonly="1"/>
             </xpath>
         </field>
     </record>
@@ -19,6 +31,18 @@
         <field name="arch" type="xml">
             <field name="state" position="before">
                 <field name="delivery_term_informed" optional="show"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="product_template_form_palazzoli_lead" model="ir.ui.view">
+        <field name="name">product.template.form.palazzoli.lead</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <field name="categ_id" position="after">
+                <field name="palazzoli_lead_code"/>
+                <field name="palazzoli_state"/>
             </field>
         </field>
     </record>
